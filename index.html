@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Nossa História de Amor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIÁVEIS DE TEMA ROMÂNTICO --- */
+        :root {
+            --cor-primaria: #e8a5a5;
+            --cor-secundaria: #b5838d;
+            --cor-acento: #6d6875;
+            --cor-fundo: #fff1f1;
+            --cor-branca: #ffffff;
+            --fonte-titulos: 'Dancing Script', cursive;
+            --fonte-texto: 'Lora', serif;
+        }
+
+        /* --- ESTILOS GERAIS --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--fonte-texto);
+            color: var(--cor-acento);
+            line-height: 1.7;
+            background-color: var(--cor-fundo);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2 { font-family: var(--fonte-titulos); color: var(--cor-secundaria); line-height: 1.2; }
+        h1 { font-size: 4rem; }
+        h2 { font-size: 3rem; margin-bottom: 1.5rem; }
+        p { margin-bottom: 1.5rem; font-size: 1.1rem; }
+
+        section { padding: 100px 0; text-align: center; }
+
+        /* --- ANIMAÇÃO DE ENTRADA --- */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- SEÇÃO PRINCIPAL (HERO) --- */
+        .hero {
+            background: linear-gradient(rgba(109,104,117,0.4), rgba(109,104,117,0.4)), url('https://source.unsplash.com/random/1600x900/?romantic,couple') center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--cor-branca);
+            position: relative;
+        }
+
+        .hero-content h1 {
+            color: var(--cor-branca);
+            font-size: 5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-content p { font-size: 1.4rem; font-style: italic; text-shadow: 1px 1px 4px rgba(0,0,0,0.5); }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: var(--cor-branca);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%,20%,50%,80%,100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-15px); }
+            60% { transform: translateX(-50%) translateY(-7px); }
+        }
+
+        /* --- SEÇÃO NOSSA HISTÓRIA --- */
+        .historia { background: var(--cor-branca); }
+        .historia-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            text-align: left;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .historia-text { flex: 1 1 380px; min-width: 260px; }
+
+        /* Container da imagem: controla espaço, centra e adiciona moldura */
+        .historia-img {
+            flex: 1 1 320px;             /* grow shrink basis */
+            min-width: 220px;
+            max-width: 520px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background-color: #f6efef;   /* leve fundo para preencher áreas quando imagem tiver proporção diferente */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        /* Imagem NÃO será cortada: mantemos proporção com height:auto e object-fit:contain.
+           Isso faz a imagem aparecer inteira, centralizada, e adaptativa. */
+        .historia-img img {
+            width: 100%;
+            height: auto;
+            max-height: 480px;      /* limita altura em telas grandes */
+            object-fit: contain;    /* mostra a imagem inteira sem cortar */
+            display: block;
+            transition: transform 0.4s ease;
+            border-radius: 8px;
+        }
+
+        .historia-img img:hover {
+            transform: scale(1.02);
+        }
+
+        /* --- SEÇÃO MOMENTOS --- */
+        .momentos { background: var(--cor-fundo); }
+        .momentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .momento-card {
+            background: var(--cor-branca);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .momento-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+        .momento-card .icon { font-size: 3rem; margin-bottom: 20px; }
+        .momento-card h3 { font-family: var(--fonte-titulos); font-size: 2rem; color: var(--cor-secundaria); }
+
+        /* --- SEÇÃO PROMESSA --- */
+        .promessa { background: var(--cor-branca); }
+        .promessa blockquote {
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--cor-acento);
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .promessa blockquote::before,
+        .promessa blockquote::after {
+            content: '"';
+            font-family: var(--fonte-titulos);
+            font-size: 6rem;
+            position: absolute;
+            opacity: 0.18;
+            color: var(--cor-primaria);
+        }
+
+        .promessa blockquote::before { top: -40px; left: -50px; }
+        .promessa blockquote::after { bottom: -70px; right: -50px; }
+
+        /* --- SEÇÃO FINAL (PARA SEMPRE) --- */
+        .para-sempre {
+            background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+            color: var(--cor-branca);
+            padding: 120px 0;
+        }
+
+        .para-sempre h2, .para-sempre p { color: var(--cor-branca); }
+        .para-sempre h2 { font-size: 3.5rem; }
+        .para-sempre .assinaturas {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            margin-top: 50px;
+            font-family: var(--fonte-titulos);
+            font-size: 2.5rem;
+        }
+
+        /* --- RODAPÉ --- */
+        .footer {
+            background: var(--cor-acento);
+            color: var(--cor-branca);
+            padding: 30px 0;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 1024px) {
+            .historia-img { max-width: 420px; }
+            .historia-img img { max-height: 420px; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .hero-content h1 { font-size: 4rem; }
+            h2 { font-size: 2.5rem; }
+            section { padding: 60px 0; }
+            .historia-content { flex-direction: column; text-align: center; gap: 20px; }
+            .historia-img { max-width: 90%; padding: 8px; }
+            .historia-img img { max-height: 360px; }
+            .promessa blockquote { font-size: 1.5rem; }
+            .promessa blockquote::before, .promessa blockquote::after { font-size: 4rem; }
+            .para-sempre .assinaturas { flex-direction: column; gap: 30px; }
+        }
+
+        @media (max-width: 420px) {
+            .historia-img img { max-height: 260px; }
+            .hero { height: 70vh; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <!-- =================== SEÇÃO PRINCIPAL (HERO) =================== -->
+        <section class="hero">
+            <div class="hero-content fade-in">
+                <h1>Luan Dhony & Debora Vezetiv</h1>
+                <p>O que acha de relembrar um pouco?</p>
+            </div>
+            <div class="scroll-indicator">↓</div>
+        </section>
+
+        <!-- =================== SEÇÃO NOSSA HISTÓRIA =================== -->
+        <section id="historia" class="historia">
+            <div class="container">
+                <div class="historia-content fade-in">
+                    <div class="historia-text">
+                        <h2>Nossa História</h2>
+                        <p>Em um dia comum, no começo do nono ano do fundamental, o destino traçou um caminho extraordinário para nós. O que começou com um sorriso e uma conversa tímida floresceu em um amor que preenche nossos dias de alegria e nossos sonhos de esperança.</p>
+                        <p>Cada momento ao seu lado é uma página nova em um livro que nunca queremos terminar. Esta é a celebração da nossa jornada, um testemunho de que o amor verdadeiro existe e transforma tudo.</p>
+                    </div>
+
+                    <!-- === IMAGEM: agora com classe correta e sem corte === -->
+                    <div class="historia-img" aria-hidden="false">
+                        <!-- Substitua "imagem.jpg" pelo caminho da sua imagem -->
+                        <img src="imagem.jpg" alt="Foto do casal">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== SEÇÃO MOMENTOS =================== -->
+        <section id="momentos" class="momentos">
+            <div class="container">
+                <h2 class="fade-in">Nossos Momentos</h2>
+                <p class="fade-in">Pequenas lembranças que significam o mundo.</p>
+                <div class="momentos-grid">
+                    <div class="momento-card fade-in">
+                        <div class="icon">🌹</div>
+                        <h3>O Primeiro "Te Amo"</h3>
+                        <p>Uma frase que usamos tão frequentemente, mas que ainda significa muito.</p>
+                    </div>
+                    <div class="momento-card fade-in">
+                        <div class="icon">✨</div>
+                        <h3>O primeiro Beijo</h3>
+                        <p>Incrível como mesmo antes dele, o sentimento já era sincero.</p>
+                    </div>
+                    <div class="momento-card fade-in">
+                        <div class="icon">💍</div>
+                        <h3>O "Sim"</h3>
+                        <p>A promessa de um futuro juntos, selada com amor e uma aliança.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== SEÇÃO PROMESSA =================== -->
+        <section id="promessa" class="promessa">
+            <div class="container">
+                <h2 class="fade-in">Nossa Promessa</h2>
+                <blockquote class="fade-in">
+                    Eu prometo te amar em cada sorriso, em cada lágrima, em cada desafio e em cada vitória. Prometo ser seu porto seguro, seu maior fã e sua eterna companhia. Para sempre.
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- =================== SEÇÃO FINAL =================== -->
+        <section id="para-sempre" class="para-sempre">
+            <div class="container">
+                <h2 class="fade-in">Para Sempre</h2>
+                <p class="fade-in">E assim nossa história continua, escrita a cada dia com tinta de amor.</p>
+                <div class="assinaturas fade-in">
+                    <span>Luan Dhony</span>
+                    <span>&</span>
+                    <span>Debora Vezetiv</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================== RODAPÉ =================== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Feito com todo o amor do mundo para minha princesa.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- ANIMAÇÃO DE ENTRADA (FADE-IN) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const faders = document.querySelectorAll('.fade-in');
+            const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
+
+            const appearOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => appearOnScroll.observe(fader));
+        });
+    </script>
+</body>
+</html>
